@@ -24,19 +24,66 @@
       counter.src = '/assets/vendor/goatcounter/count-2.7.0.js';
       document.head.appendChild(counter);
 
-      document.addEventListener('DOMContentLoaded', async () => {
-        const visits = document.getElementById('visit-count');
-        try {
-          const url = new URL('/counter/%2F.json', counter.dataset.goatcounter);
-          const response = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' });
-          if (!response.ok) return;
-          const { count } = await response.json();
-          if (!/^\d[\d,.\s]*$/.test(count)) return;
-          visits.querySelector('span').textContent = count + (String(count) === '1' ? ' visit' : ' visits');
-          visits.hidden = false;
-        } catch {
-          // Keep the counter hidden if the public endpoint is unavailable.
+      document.addEventListener('DOMContentLoaded', () => {
+        const badge = document.getElementById('visit-count');
+        const snapshot = 'https://script.google.com/macros/s/AKfycbxUIEelrXx_3r4g78aJfYA-4hLVW3gKHYUWAEZBVbAuhbdGBoQxkSv_BFuEolavGWmeFw/exec';
+        const backup = new URL('/counter/%2F.json', counter.dataset.goatcounter);
+        const interval = 5 * 60 * 1000;
+        let timer;
+        let lastTry = 0;
+        let displayed = -1;
+
+        function show(value) {
+          if (!Number.isSafeInteger(value) || value < 0) throw new Error('Invalid visit count');
+          if (value <= displayed) return;
+          displayed = value;
+          badge.querySelector('span').textContent =
+            value.toLocaleString('en-US') + (value === 1 ? ' visit' : ' visits');
+          badge.hidden = false;
         }
+
+        async function read(url) {
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 10000);
+          try {
+            const response = await fetch(url, {
+              credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
+              signal: controller.signal
+            });
+            if (!response.ok) throw new Error('Visit count unavailable');
+            return await response.json();
+          } finally {
+            clearTimeout(timeout);
+          }
+        }
+
+        async function refresh() {
+          clearTimeout(timer);
+          if (document.visibilityState === 'hidden') return;
+          const remaining = interval - (Date.now() - lastTry);
+          if (remaining > 0) {
+            timer = setTimeout(refresh, remaining);
+            return;
+          }
+          lastTry = Date.now();
+          timer = setTimeout(refresh, interval);
+          try {
+            show((await read(snapshot)).archernsy);
+          } catch {
+            // Retain the last good snapshot. On the first load, try the public counter.
+            if (displayed >= 0) return;
+            try {
+              const { count } = await read(backup);
+              if (typeof count === 'string' && /^\d[\d,.\s]*$/.test(count)) {
+                show(Number(count.replace(/[,\.\s]/g, '')));
+              }
+            } catch { /* No valid count yet. Wait for the next refresh. */ }
+          }
+        }
+
+        document.addEventListener('visibilitychange', refresh);
+        window.addEventListener('pageshow', refresh);
+        refresh();
       });
     }
   </script>

@@ -23,6 +23,21 @@
       counter.dataset.goatcounterSettings = JSON.stringify({ path: '/', no_events: true });
       counter.src = '/assets/vendor/goatcounter/count-2.7.0.js';
       document.head.appendChild(counter);
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        const visits = document.getElementById('visit-count');
+        try {
+          const url = new URL('/counter/%2F.json', counter.dataset.goatcounter);
+          const response = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' });
+          if (!response.ok) return;
+          const { count } = await response.json();
+          if (!/^\d[\d,.\s]*$/.test(count)) return;
+          visits.querySelector('span').textContent = count + (String(count) === '1' ? ' visit' : ' visits');
+          visits.hidden = false;
+        } catch {
+          // Keep the counter hidden if the public endpoint is unavailable.
+        }
+      });
     }
   </script>
   <script type="application/ld+json">
@@ -166,7 +181,17 @@
           <li title="东北大学学业特长优秀个人">Outstanding Student Award for Academic Distinction, Northeastern University</li>
         </ul>
       </section>
-      <footer><a href="#top">Back to top ↑</a><span>Adapted from AcadHomepage</span></footer>
+      <footer>
+        <a href="#top">Back to top ↑</a>
+        <span id="visit-count" hidden>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+            <path d="M1.5 12S5.2 5 12 5s10.5 7 10.5 7S18.8 19 12 19 1.5 12 1.5 12Z"/>
+            <circle cx="12" cy="12" r="3.3"/>
+          </svg>
+          <span></span>
+        </span>
+        <span>Adapted from AcadHomepage</span>
+      </footer>
     </div>
   </main>
   <dialog id="viewer" aria-labelledby="dialog-title">

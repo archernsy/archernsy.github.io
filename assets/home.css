@@ -61,6 +61,9 @@ sup{font-size:.78em;line-height:0}
 .paper-links a{white-space:nowrap}
 .exp span{float:right;color:var(--muted);font-size:.94em;font-variant-numeric:tabular-nums}
 footer{margin:2.3rem 0 0;padding:1.2rem 0 2rem;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#visit-count{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(min-width:481px){footer>a,footer>span:last-child{flex:1}footer>span:last-child{text-align:right}}
+@media(max-width:480px){#visit-count{order:1;flex-basis:100%;justify-content:center}}
 dialog{color:var(--text);padding:0;border:0;border-radius:7px;width:min(940px,94vw);max-width:94vw;max-height:92dvh;box-shadow:0 15px 55px #101e343b}
 dialog::backdrop{background:#0d182cb0}
 body:has(dialog[open]){overflow:hidden}

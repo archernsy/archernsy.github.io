@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Junyuan Xiao – Tsinghua University</title>
+  <meta name="description" content="Junyuan Xiao is a master's student at Tsinghua University interested in world models and video generation.">
+  <meta name="author" content="Junyuan Xiao">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/home.css">
+  <script defer src="assets/home.js"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Junyuan Xiao","affiliation":{"@type":"CollegeOrUniversity","name":"Tsinghua University"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Northeastern University, China"},"sameAs":["https://scholar.google.com/citations?user=wvVruSYAAAAJ"]}}
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#about-me">Skip to content</a>
+  <header class="masthead">
+    <nav class="masthead-inner" aria-label="Main navigation">
+      <a class="home" href="#top">Homepage</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Show navigation" hidden><span></span></button>
+      <div id="links">
+        <a href="#about-me">About Me</a>
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+        <a href="#honors">Honors and Awards</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <aside class="sidebar" aria-label="Profile">
+      <div class="portrait"><img src="assets/junyuan-xiao.webp" width="1152" height="864" alt="Junyuan Xiao"></div>
+      <div class="profile">
+        <h1>Junyuan Xiao</h1>
+        <ul class="author-links">
+          <li><a href="mailto:xiao-jy24@mails.tsinghua.edu.cn" title="xiao-jy24@mails.tsinghua.edu.cn"><i aria-hidden="true">&#xf0e0;</i>Email</a></li>
+          <li><a id="wechat" href="assets/wechat.png" aria-haspopup="dialog" aria-label="WeChat QR code"><i aria-hidden="true" class="brand">&#xf1d7;</i>WeChat</a></li>
+          <li><a href="https://scholar.google.com/citations?user=wvVruSYAAAAJ&amp;hl=en"><i aria-hidden="true">&#xf19d;</i>Google Scholar</a></li>
+        </ul>
+      </div>
+    </aside>
+    <div class="page">
+      <section id="about-me" aria-label="About me">
+        <p>I am a master’s student in Electronic Information at <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>, advised by Prof. <a href="https://www.sigs.tsinghua.edu.cn/ywm/main.htm">Wenming Yang</a>. In 2024, I earned my B.Eng. in Automation from <a href="https://english.neu.edu.cn/">Northeastern University</a> in Shenyang, China, where I was a member of the <span title="郎世俊实验班">Lang Shijun Honors Class</span>. I spent a good time with Prof. <a href="https://dk-liang.github.io/">Dingkang Liang</a>.</p>
+        <p>Through my work on <strong>world models</strong> and <strong>video generation</strong>, I aim to build systems that learn from visual experience and simulate how the world might evolve.</p>
+        <p class="invitation">I’m currently looking for <strong>internship opportunities</strong> in world models and video generation. I’m also open to new <strong>research collaborations</strong> and <strong>academic discussions</strong> of all kinds. Feel free to get in touch! <a class="wechat-inline" href="assets/wechat.png" aria-haspopup="dialog" aria-label="Contact me on WeChat"><i class="brand" aria-hidden="true">&#xf1d7;</i>WeChat</a></p>
+      </section>
+
+      <section id="news">
+        <h2>News</h2>
+        <ul class="news">
+          <li><time datetime="2026-12-01">2026.12</time> We released <a href="https://archernsy.github.io/CohereWorld/">CohereWorld</a> with interactive demos of spatial and long-horizon consistency.</li>
+          <li><time datetime="2026-11-30">2026.11</time> We introduced <a href="#diffrac">DiffRAC</a>, which uses motion cues from video diffusion models to count repeated actions.</li>
+          <li><time datetime="2026-09-09">2026.09</time> <a href="#m2-repa">M²-REPA</a>, our work on multimodal world models, appeared at ECCV 2026.</li>
+        </ul>
+      </section>
+
+      <section id="publications">
+        <h2>Publications</h2>
+        <p class="note"><span>* Equal contribution</span></p>
+        <article class="paper-box" id="m2-repa" aria-labelledby="title-m2-repa">
+          <div class="paper-box-image">
+            <a class="figure" href="assets/papers/m2-repa.png" aria-label="Enlarge figure for Divide and Conquer: Decoupled Representation Alignment for Multimodal World Models">
+              <img src="assets/papers/m2-repa.png" width="981" height="614" alt="M²-REPA aligns separate RGB, depth and mask features with different visual encoders.">
+              <span class="badge">ECCV 2026</span>
+            </a>
+          </div>
+          <div class="paper-box-text">
+            <h3 id="title-m2-repa"><a href="https://doi.org/10.1007/978-3-032-37044-0_24">Divide and Conquer: Decoupled Representation Alignment for Multimodal World Models</a></h3>
+            <p><strong>Junyuan Xiao</strong>, Dingkang Liang, Xin Zhou, Yixuan Ye, Tongtong Su, Guangmo Yi, Bin Xia, Qiang Lyu, Shurui Shi, Jun Huang, Jianlou Si, Wenming Yang</p>
+            <div class="paper-links"><a href="https://arxiv.org/pdf/2605.01896">[Paper]</a> <a href="https://arxiv.org/abs/2605.01896">[arXiv]</a> <a href="assets/bibtex/m2-repa.bib" class="bib-link">[BibTeX]</a></div>
+            <template class="bib-source">@inproceedings{xiao2026m2repa,
+  title = {{Divide and Conquer: Decoupled Representation Alignment for Multimodal World Models}},
+  author = {Junyuan Xiao and Dingkang Liang and Xin Zhou and Yixuan Ye and Tongtong Su and Guangmo Yi and Bin Xia and Qiang Lyu and Shurui Shi and Jun Huang and Jianlou Si and Wenming Yang},
+  year = {2026},
+  booktitle = {Computer Vision -- ECCV 2026},
+  pages = {433--451},
+  publisher = {Springer},
+  doi = {10.1007/978-3-032-37044-0_24},
+  url = {https://doi.org/10.1007/978-3-032-37044-0_24}
+}
+</template>
+          </div>
+        </article>
+
+        <article class="paper-box" id="cohereworld" aria-labelledby="title-cohereworld">
+          <div class="paper-box-image">
+            <a class="figure" href="assets/papers/cohereworld.png" aria-label="Enlarge figure for CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models">
+              <img src="assets/papers/cohereworld.png" width="1992" height="1092" alt="CohereWorld method overview showing relation-aware rollouts, three levels of reward, and the DiffusionNFT policy update.">
+              <span class="badge">arXiv 2026</span>
+            </a>
+          </div>
+          <div class="paper-box-text">
+            <h3 id="title-cohereworld"><a href="https://arxiv.org/abs/2612.02452">CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models</a></h3>
+            <p><strong>Junyuan Xiao</strong>, Yawen Shao, Siyu Ren, Xin Zhou, Jingqi Tian, Cheng Chen, Kepan Nan, Chen Zhao, Zhennan Chen, Zhehan Kan, Yanlin Liu, FengJiao Chen, Xuezhi Cao, Wenming Yang, Dingkang Liang</p>
+            <div class="paper-links"><a href="https://arxiv.org/pdf/2612.02452">[Paper]</a> <a href="https://archernsy.github.io/CohereWorld/">[Project]</a> <a href="https://archernsy.github.io/CohereWorld/CohereWorld.pdf">[Compact PDF]</a> <a href="assets/bibtex/cohereworld.bib" class="bib-link">[BibTeX]</a></div>
+            <template class="bib-source">@misc{xiao2026cohereworld,
+  title = {{CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models}},
+  author = {Junyuan Xiao and Yawen Shao and Siyu Ren and Xin Zhou and Jingqi Tian and Cheng Chen and Kepan Nan and Chen Zhao and Zhennan Chen and Zhehan Kan and Yanlin Liu and FengJiao Chen and Xuezhi Cao and Wenming Yang and Dingkang Liang},
+  year = {2026},
+  eprint = {2612.02452},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.02452}
+}
+</template>
+          </div>
+        </article>
+
+        <article class="paper-box" id="diffrac" aria-labelledby="title-diffrac">
+          <div class="paper-box-image">
+            <a class="figure" href="assets/papers/diffrac.png" aria-label="Enlarge figure for DiffRAC: Repetitive Action Counting with Video Diffusion Motion Priors">
+              <img src="assets/papers/diffrac.png" width="981" height="493" alt="DiffRAC tracks repetitions in a workout video using motion affinity and a period distribution." loading="lazy">
+              <span class="badge">arXiv 2026</span>
+            </a>
+          </div>
+          <div class="paper-box-text">
+            <h3 id="title-diffrac"><a href="https://arxiv.org/abs/2611.41907">DiffRAC: Repetitive Action Counting with Video Diffusion Motion Priors</a></h3>
+            <p><strong>Junyuan Xiao</strong><sup title="Equal contribution">*</sup>, Guangmo Yi<sup title="Equal contribution">*</sup>, Jingqi Tian, Cheng Chen, Lionel Z. Wang, Wenming Yang, Xinjie Li</p>
+            <div class="paper-links"><a href="https://arxiv.org/pdf/2611.41907">[Paper]</a> <a href="assets/bibtex/diffrac.bib" class="bib-link">[BibTeX]</a></div>
+            <template class="bib-source">@misc{xiao2026diffrac,
+  title = {{DiffRAC: Repetitive Action Counting with Video Diffusion Motion Priors}},
+  author = {Junyuan Xiao and Guangmo Yi and Jingqi Tian and Cheng Chen and Lionel Z. Wang and Wenming Yang and Xinjie Li},
+  year = {2026},
+  eprint = {2611.41907},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2611.41907}
+}
+</template>
+          </div>
+        </article>
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+        <ul class="exp">
+          <li><strong>Meituan, LongCat</strong> · Research Intern <span>Mar 2026 – Oct 2026</span></li>
+          <li><strong>Alibaba Cloud</strong> · Research Intern <span>May 2025 – Feb 2026</span></li>
+          <li><strong>DJI</strong> · Intern <span>May 2025 – Nov 2025</span></li>
+        </ul>
+      </section>
+      <section id="honors">
+        <h2>Honors and Awards</h2>
+        <ul>
+          <li title="清华大学综合优秀奖学金二等奖">Second-Class Scholarship, Tsinghua University</li>
+          <li title="东北大学西北有色金属研究院奖学金">Northwest Institute for Nonferrous Metal Research Scholarship, Northeastern University</li>
+          <li title="东北大学优秀毕业论文（前2%）">Outstanding Undergraduate Thesis Award (<strong>Top&nbsp;2%</strong>), Northeastern University</li>
+          <li title="东北大学学业特长优秀个人">Outstanding Student Award for Academic Distinction, Northeastern University</li>
+        </ul>
+      </section>
+      <footer><a href="#top">Back to top ↑</a><span>Adapted from AcadHomepage</span></footer>
+    </div>
+  </main>
+  <dialog id="viewer" aria-labelledby="dialog-title">
+    <header><h2 id="dialog-title"></h2><button class="close" aria-label="Close" type="button" autofocus>×</button></header>
+    <div class="viewer-content"></div>
+    <div class="bib-tools" hidden><button type="button" id="copy">Copy BibTeX</button><a id="savebib" download>Download .bib</a><span role="status" id="status"></span></div>
+  </dialog>
+</body>
+</html>

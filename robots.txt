@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://archernsy.github.io/sitemap.xml
